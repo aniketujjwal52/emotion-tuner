@@ -1,0 +1,70 @@
+
+:root{
+  --bg: #071236;
+  --card: #0f1724;
+  --muted: #9aa5b1;
+  --accent: #06b6d4;
+  --text: #e6eef6;
+  --btn-bg: #172033;
+  --btn-radius: 8px;
+}
+
+*{box-sizing:border-box;}
+html,body,#root{height:100%;margin:0;padding:0;font-family:Inter,system-ui,Arial, sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;}
+.app-root{max-width:1200px;margin:14px auto;padding:14px;}
+.header {margin-bottom:12px;}
+.header h1{font-size:22px;margin:0 0 6px;}
+.header p{color:var(--muted);margin:0;font-size:13px;}
+
+/* controls */
+.controls {display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.btn {
+  background:var(--btn-bg);
+  color:var(--text);
+  padding:8px 12px;
+  border-radius:var(--btn-radius);
+  border:1px solid rgba(255,255,255,0.04);
+  cursor:pointer;
+  font-size:14px;
+}
+.btn.secondary{background:#0ea5a6;color:#012;}
+.btn.warn{background:#e11d48;color:white;}
+.small{padding:6px 10px;font-size:13px}
+
+/* layout */
+.layout{display:flex;flex-direction:column;gap:14px;}
+.left {flex:1;}
+.right {width:340px;}
+
+/* video box */
+.video-wrap {position:relative;background:#000;border-radius:10px;overflow:hidden;border:3px solid rgba(255,255,255,0.03);}
+.video-el{width:100%;height:auto;display:block;background:#000;}
+.canvas-overlay{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;}
+.detected-badge{position:absolute;left:8px;bottom:8px;background:rgba(2,6,23,0.6);padding:6px 8px;border-radius:8px;font-weight:600;}
+
+/* card / playlist */
+.card{background:var(--card);padding:12px;border-radius:10px;color:var(--text);}
+.tracklist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;}
+.track{display:flex;justify-content:space-between;align-items:center;padding:8px;background:#0d1a27;border-radius:8px;}
+.track .meta{display:flex;flex-direction:column;}
+.title{font-weight:600;}
+.artist{font-size:13px;color:var(--muted);}
+
+/* logs */
+.logs{max-height:320px;overflow:auto;padding:8px;background:#071827;border-radius:8px;color:var(--muted);font-size:13px;}
+
+/* footer */
+.footer{margin-top:12px;color:var(--muted);font-size:13px;text-align:center;}
+
+/* responsive behavior */
+@media (min-width: 980px){
+  .layout{flex-direction:row;align-items:flex-start;}
+  .left{flex:1;max-width:calc(100% - 360px);}
+  .right{width:360px;}
+}
+
+@media (max-width: 979px){
+  .right{width:100%;}
+  .header h1{font-size:20px;}
+  .btn{font-size:13px;padding:7px 10px;}
+}
